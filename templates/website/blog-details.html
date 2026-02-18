@@ -1,0 +1,167 @@
+{% extends "website/base.html" %}
+{% load static %}
+
+<style>
+    .blog-details-text .bd-related-post .post-item.prev-item .pi-pic {
+        width: 220px;
+        height: 180px;
+        overflow: hidden;
+        display: block;
+    }
+    .blog-details-text .bd-related-post .post-item.prev-item .pi-pic img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+    .blog-details-text .bd-related-post .post-item.prev-item .pi-text {
+        overflow: visible;
+        padding-bottom: 20px;
+    }
+    .blog-details-text .bd-related-post .post-item.prev-item .pi-text .label {
+        display: inline-block;
+        margin-bottom: 8px;
+    }
+    .blog-details-text .bd-related-post .post-item.prev-item .pi-text h5 {
+        word-wrap: break-word;
+        line-height: 1.4;
+    }
+    
+    .blog-details-text .bd-related-post .post-item.next-item .pi-pic {
+        width: 220px;
+        height: 180px;
+        overflow: hidden;
+        display: block;
+    }
+    .blog-details-text .bd-related-post .post-item.next-item .pi-pic img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+    .blog-details-text .bd-related-post .post-item.next-item .pi-text {
+        overflow: visible;
+        padding-bottom: 20px;
+    }
+    .blog-details-text .bd-related-post .post-item.next-item .pi-text .label {
+        display: inline-block;
+        margin-bottom: 8px;
+    }
+    .blog-details-text .bd-related-post .post-item.next-item .pi-text h5 {
+        word-wrap: break-word;
+        line-height: 1.4;
+    }
+</style>
+
+{% block content %}
+
+<!-- Blog Details Hero Begin -->
+{% if blog.image %}
+<div class="blog-hero set-bg" data-setbg="{{ blog.image.url }}"></div>
+{% else %}
+<div class="blog-hero" style="background: linear-gradient(135deg, #009603 0%, #006b02 100%); height: 400px;"></div>
+{% endif %}
+
+<!-- Blog Details Section Begin -->
+<section class="blog-details-section spad">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-12">
+                <div class="blog-details-text">
+                    <div class="bd-title">
+                        <div class="bt-bread">
+                            <a href="{% url 'index' %}"><i class="fa fa-home"></i> Home</a>
+                            {% if blog.category %}
+                            <a href="{% url 'blog' %}?category={{ blog.category.slug }}">{{ blog.category.name }}</a>
+                            {% endif %}
+                            <span>{{ blog.title }}</span>
+                        </div>
+                        <h2>{{ blog.title }}</h2>
+                        <ul>
+                            <li>by <span>{{ blog.author.get_full_name|default:blog.author.username }}</span></li>
+                            <li>{{ blog.published_at|date:"M d, Y" }}</li>
+                            <li>{{ blog.comments_count }} Comments</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="bd-top-text">
+                        {{ blog.content|linebreaks }}
+                    </div>
+                    
+                    <div class="bd-tag-share">
+                        <div class="tags">
+                            {% if blog.category %}
+                            <a href="{% url 'blog' %}?category={{ blog.category.slug }}">{{ blog.category.name }}</a>
+                            {% endif %}
+                        </div>
+                        <div class="share">
+                            <span>Share</span>
+                            <a href="https://www.facebook.com/sharer/sharer.php?u={{ absolute_url }}" target="_blank" class="facebook"><i class="fa fa-facebook"></i></a>
+                            <a href="https://twitter.com/intent/tweet?url={{ absolute_url }}&text={{ blog.title }}" target="_blank" class="twitter"><i class="fa fa-twitter"></i></a>
+                            <a href="https://wa.me/?text={{ blog.title }}%20{{ absolute_url }}" target="_blank" class="whatsapp"><i class="fa fa-whatsapp"></i></a>
+                            <a href="https://www.linkedin.com/sharing/share-offsite/?url={{ absolute_url }}" target="_blank" class="linkedin"><i class="fa fa-linkedin"></i></a>
+                        </div>
+                    </div>
+                    
+                    <!-- Related Posts Section -->
+                    <div class="bd-related-post">
+                        <div class="row">
+                            {% if prev_post %}
+                            <div class="col-lg-6">
+                                <a href="{% url 'blog_details' prev_post.slug %}" class="post-item prev-item">
+                                    <h6><span class="arrow_carrot-left"></span> Previous post</h6>
+                                    {% if prev_post.image %}
+                                    <div class="pi-pic">
+                                        <img src="{{ prev_post.image.url }}" alt="{{ prev_post.title }}">
+                                    </div>
+                                    {% endif %}
+                                    <div class="pi-text">
+                                        {% if prev_post.category %}
+                                        <div class="label">{{ prev_post.category.name }}</div>
+                                        {% endif %}
+                                        <h5>{{ prev_post.title }}</h5>
+                                    </div>
+                                </a>
+                            </div>
+                            {% endif %}
+                            
+                            {% if next_post %}
+                            <div class="col-lg-6">
+                                <a href="{% url 'blog_details' next_post.slug %}" class="post-item next-item">
+                                    <h6>Next post <span class="arrow_carrot-right"></span></h6>
+                                    {% if next_post.image %}
+                                    <div class="pi-pic">
+                                        <img src="{{ next_post.image.url }}" alt="{{ next_post.title }}">
+                                    </div>
+                                    {% endif %}
+                                    <div class="pi-text">
+                                        {% if next_post.category %}
+                                        <div class="label">{{ next_post.category.name }}</div>
+                                        {% endif %}
+                                        <h5>{{ next_post.title }}</h5>
+                                    </div>
+                                </a>
+                            </div>
+                            {% endif %}
+                        </div>
+                    </div>
+                    
+                    <!-- Author Section -->
+                    <div class="bd-author">
+                        <div class="avatar-text">
+                            <h4>{{ blog.author.get_full_name|default:blog.author.username }}</h4>
+                            <p>Experienced photographer and content creator sharing insights on photography, design, and visual storytelling.</p>
+                            <div class="at-social">
+                                <a href="#"><i class="fa fa-facebook"></i></a>
+                                <a href="#"><i class="fa fa-twitter"></i></a>
+                                <a href="#"><i class="fa fa-instagram"></i></a>
+                                <a href="#"><i class="fa fa-youtube-play"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- Blog Details Section End -->
+
+{% endblock content %}

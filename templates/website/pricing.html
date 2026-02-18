@@ -1,0 +1,99 @@
+{% extends "website/base.html" %}
+{% load static %}
+{% block content %}
+{% load static %}
+
+<!-- Breadcrumb Begin -->
+<div class="breadcrumb-option spad">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-12">
+                <div class="bo-links">
+                    <a href="{% url 'index' %}">
+                        <i class="fa fa-home"></i> Home
+                    </a>
+                    <span>Pricing</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Breadcrumb End -->
+
+<!-- Pricing Section Begin -->
+{% if pricing_plans %}
+<section class="pricing-section spad">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-12 text-center">
+                <div class="section-title pricing-title">
+                    <h2>service & optimal price</h2>
+                    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            {% for plan in pricing_plans %}
+            <div class="col-lg-3 col-md-6">
+                <div class="pricing-item">
+                    <div class="pi-price">
+                        <h2>{{ plan.price }}</h2>
+                        <span>{{ plan.duration }}</span>
+                    </div>
+                    <div class="pi-title">
+                        <h3>{{ plan.title }}</h3>
+                    </div>
+                    <div class="pi-text">
+                        <ul>
+                            {% for feature in plan.features.all %}
+                            <li>{{ feature.feature }}</li>
+                            {% endfor %}
+                        </ul>
+                        <a href="{% url 'appointment' %}" class="primary-btn">Get appointment</a>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endif %}
+
+<!-- Pricing Section End -->
+
+<!-- FAQ / Services Option Section Begin -->
+{% if faqs %}
+<section class="services-option">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-12 text-center">
+                <div class="section-title">
+                    <h2>frequently asked questions</h2>
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            {% for faq in faqs %}
+            <div class="col-lg-6">
+                <div class="so-item">
+                    <div class="so-title">
+                        <div class="so-number">
+                            {{ faq.order|stringformat:"02d" }}
+                        </div>
+                        <h5>{{ faq.title }}</h5>
+                    </div>
+                    <p>{{ faq.description }}</p>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endif %}
+
+<!-- Services Option Section End -->
+
+
+{% endblock content %}

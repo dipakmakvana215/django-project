@@ -1,0 +1,492 @@
+{% extends "website/base.html" %}
+{% load static %}
+{% block title %}
+<title>Blog | Phozogy Photography</title>
+{% endblock title %}
+
+{% block content %}
+
+<!-- Breadcrumb Begin -->
+<div class="breadcrumb-option spad">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-12">
+                <div class="bo-links">
+                    <a href="{% url 'index' %}"><i class="fa fa-home"></i> Home</a>
+                    <span>Blog</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Breadcrumb End -->
+
+<!-- Blog Section Begin -->
+<section class="blog-section spad">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-9">
+                <!-- Blog Header with Search -->
+                <div class="blog-header">
+                    <div class="section-title">
+                        <h2>Photography Blog</h2>
+                        <p>Explore our latest photography tips, insights, and creative stories</p>
+                    </div>
+
+                    <!-- Search Form -->
+                    <div class="blog-search-form">
+                        <form method="GET" class="search-form">
+                            <input type="text" name="search" placeholder="Search blog posts..." value="{{ search_query }}">
+                            <button type="submit"><i class="fa fa-search"></i></button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Category Filter -->
+                {% if categories %}
+                <div class="blog-categories">
+                    <a href="{% url 'blog' %}" class="category-tag {% if not category_filter %}active{% endif %}">
+                        All Categories
+                    </a>
+                    {% for cat in categories %}
+                    <a href="?category={{ cat.slug }}" class="category-tag {% if category_filter == cat.slug %}active{% endif %}">
+                        {{ cat.name }}
+                    </a>
+                    {% endfor %}
+                </div>
+                {% endif %}
+
+                <!-- Blog Posts -->
+                {% if blogs %}
+                    {% for blog in blogs %}
+                    <div class="blog-item">
+                        <div class="bi-pic">
+                            <img src="{{ blog.image.url }}" alt="{{ blog.title }}">
+                        </div>
+                        <div class="bi-text">
+                            <div class="label">{{ blog.category.name }}</div>
+                            <h5><a href="{% url 'blog_details' blog.slug %}">{{ blog.title }}</a></h5>
+                            <ul>
+                                <li><i class="fa fa-user"></i> <span>{{ blog.author.username }}</span></li>
+                                <li><i class="fa fa-calendar"></i> {{ blog.published_at|date:"M d, Y" }}</li>
+                                <li><i class="fa fa-comment"></i> {{ blog.comments_count }} Comment{{ blog.comments_count|pluralize }}</li>
+                            </ul>
+                            <p>{{ blog.content|truncatewords:40 }}</p>
+                            <a href="{% url 'blog_details' blog.slug %}" class="read-more-btn">Read More →</a>
+                        </div>
+                    </div>
+                    {% endfor %}
+
+                    <!-- Pagination -->
+                    {% if page_obj.has_other_pages %}
+                    <div class="blog-pagination">
+                        {% if page_obj.has_previous %}
+                            <a href="?page=1&search={{ search_query }}&category={{ category_filter }}" class="page-link">« First</a>
+                            <a href="?page={{ page_obj.previous_page_number }}&search={{ search_query }}&category={{ category_filter }}" class="page-link">‹ Previous</a>
+                        {% endif %}
+
+                        {% for num in page_obj.paginator.page_range %}
+                            {% if num == page_obj.number %}
+                                <a href="#" class="page-link active">{{ num }}</a>
+                            {% else %}
+                                <a href="?page={{ num }}&search={{ search_query }}&category={{ category_filter }}" class="page-link">{{ num }}</a>
+                            {% endif %}
+                        {% endfor %}
+
+                        {% if page_obj.has_next %}
+                            <a href="?page={{ page_obj.next_page_number }}&search={{ search_query }}&category={{ category_filter }}" class="page-link">Next ›</a>
+                            <a href="?page={{ page_obj.paginator.num_pages }}&search={{ search_query }}&category={{ category_filter }}" class="page-link">Last »</a>
+                        {% endif %}
+                    </div>
+                    {% endif %}
+                {% else %}
+                    <div class="no-posts">
+                        <p>No blog posts found. Try a different search or category.</p>
+                    </div>
+                {% endif %}
+            </div>
+
+            <!-- Sidebar -->
+            <div class="col-lg-3">
+                <div class="blog-sidebar">
+                    <!-- Featured Posts -->
+                    <div class="bs-item s-mb">
+                        <h5>Featured Posts</h5>
+                        <div class="bi-feature-post">
+                            {% for fb in featured_blogs %}
+                            <a href="{% url 'blog_details' fb.slug %}" class="fp-item">
+                                <div class="fp-pic">
+                                    <img src="{{ fb.image.url }}" alt="{{ fb.title }}">
+                                </div>
+                                <div class="fp-text">
+                                    <h6>{{ fb.title|truncatewords:6 }}</h6>
+                                    <span><i class="fa fa-calendar"></i> {{ fb.published_at|date:"M d, Y" }}</span>
+                                </div>
+                            </a>
+                            {% endfor %}
+                        </div>
+                    </div>
+
+                    <!-- Newsletter Subscribe -->
+                    <div class="bs-item s-mb">
+                        <h5>Newsletter</h5>
+                        <p>Subscribe to get the latest photography tips and updates directly in your inbox.</p>
+                        <div class="bi-subscribe">
+                            <form method="GET">
+                                <input type="email" name="newsletter_email" placeholder="Your email" required>
+                                <button type="submit" class="site-btn">Subscribe</button>
+                            </form>
+                        </div>
+                    </div>
+
+                    <!-- Blog Stats -->
+                    <div class="bs-item">
+                        <h5>Blog Statistics</h5>
+                        <div class="blog-stats">
+                            <div class="stat-item">
+                                <span class="stat-number">{{ page_obj.paginator.count }}</span>
+                                <span class="stat-label">Total Posts</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-number">{{ categories|length }}</span>
+                                <span class="stat-label">Categories</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- Blog Section End -->
+
+<style>
+    .blog-header {
+        margin-bottom: 50px;
+    }
+
+    .blog-search-form {
+        margin-top: 30px;
+        margin-bottom: 40px;
+    }
+
+    .search-form {
+        position: relative;
+        display: flex;
+        border-bottom: 2px solid #009603;
+    }
+
+    .search-form input {
+        flex: 1;
+        padding: 12px 0;
+        border: none;
+        font-size: 16px;
+        outline: none;
+        background: transparent;
+        color: #111111;
+    }
+
+    .search-form input::placeholder {
+        color: #999;
+    }
+
+    .search-form button {
+        background: none;
+        border: none;
+        cursor: pointer;
+        font-size: 18px;
+        color: #009603;
+        padding: 12px 20px 12px 10px;
+        transition: all 0.3s;
+    }
+
+    .search-form button:hover {
+        color: #007802;
+    }
+
+    /* Blog Categories */
+    .blog-categories {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-bottom: 40px;
+    }
+
+    .category-tag {
+        display: inline-block;
+        padding: 8px 16px;
+        background: #f5f5f5;
+        color: #111111;
+        border: 1px solid #e1e1e1;
+        border-radius: 25px;
+        font-size: 13px;
+        font-weight: 600;
+        text-transform: uppercase;
+        text-decoration: none;
+        transition: all 0.3s;
+        cursor: pointer;
+    }
+
+    .category-tag:hover,
+    .category-tag.active {
+        background: #009603;
+        color: #ffffff;
+        border-color: #009603;
+    }
+
+    /* Blog Items */
+    .blog-item {
+        margin-bottom: 50px;
+        overflow: hidden;
+        display: flex;
+        gap: 30px;
+    }
+
+    .blog-item .bi-pic {
+        flex-shrink: 0;
+        width: 280px;
+    }
+
+    .blog-item .bi-pic img {
+        width: 100%;
+        height: 200px;
+        object-fit: cover;
+        border-radius: 3px;
+    }
+
+    .blog-item .bi-text {
+        flex: 1;
+    }
+
+    .blog-item .label {
+        font-size: 12px;
+        color: #ffffff;
+        font-weight: 600;
+        display: inline-block;
+        background: #009603;
+        padding: 4px 12px;
+        text-transform: uppercase;
+        border-radius: 3px;
+        margin-bottom: 12px;
+    }
+
+    .blog-item .bi-text h5 {
+        margin-bottom: 12px;
+    }
+
+    .blog-item .bi-text h5 a {
+        font-size: 22px;
+        color: #111111;
+        font-weight: 700;
+        line-height: 28px;
+        text-transform: uppercase;
+        transition: all 0.3s;
+    }
+
+    .blog-item .bi-text h5 a:hover {
+        color: #009603;
+    }
+
+    .blog-item .bi-text ul {
+        margin-bottom: 15px;
+        display: flex;
+        gap: 25px;
+    }
+
+    .blog-item .bi-text ul li {
+        font-size: 13px;
+        color: #888888;
+        list-style: none;
+        display: flex;
+        align-items: center;
+        gap: 5px;
+    }
+
+    .blog-item .bi-text ul li i {
+        color: #009603;
+    }
+
+    .blog-item .bi-text p {
+        font-size: 16px;
+        color: #666666;
+        line-height: 26px;
+        margin-bottom: 15px;
+    }
+
+    .read-more-btn {
+        display: inline-block;
+        color: #009603;
+        font-weight: 700;
+        text-decoration: none;
+        font-size: 14px;
+        transition: all 0.3s;
+    }
+
+    .read-more-btn:hover {
+        color: #007802;
+        margin-left: 5px;
+    }
+
+    /* No Posts */
+    .no-posts {
+        text-align: center;
+        padding: 60px 20px;
+        background: #f5f5f5;
+        border-radius: 3px;
+    }
+
+    .no-posts p {
+        font-size: 18px;
+        color: #888888;
+    }
+
+    /* Pagination */
+    .blog-pagination {
+        display: flex;
+        justify-content: center;
+        gap: 8px;
+        margin-top: 50px;
+        flex-wrap: wrap;
+    }
+
+    .page-link {
+        display: inline-block;
+        padding: 10px 15px;
+        background: #f2f2f2;
+        color: #111111;
+        text-decoration: none;
+        border-radius: 3px;
+        font-weight: 600;
+        font-size: 14px;
+        transition: all 0.3s;
+    }
+
+    .page-link:hover {
+        background: #111111;
+        color: #ffffff;
+    }
+
+    .page-link.active {
+        background: #009603;
+        color: #ffffff;
+    }
+
+    /* Blog Sidebar */
+    .bi-feature-post .fp-item {
+        display: flex;
+        gap: 15px;
+        margin-bottom: 20px;
+        padding-bottom: 20px;
+        border-bottom: 1px solid #e1e1e1;
+        text-decoration: none;
+        transition: all 0.3s;
+    }
+
+    .bi-feature-post .fp-item:last-child {
+        border-bottom: none;
+        margin-bottom: 0;
+        padding-bottom: 0;
+    }
+
+    .bi-feature-post .fp-item:hover h6 {
+        color: #009603;
+    }
+
+    .fp-pic {
+        flex-shrink: 0;
+        width: 80px;
+        height: 70px;
+    }
+
+    .fp-pic img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        border-radius: 3px;
+    }
+
+    .fp-text h6 {
+        font-size: 14px;
+        color: #111111;
+        font-weight: 700;
+        line-height: 18px;
+        text-transform: uppercase;
+        margin-bottom: 5px;
+        transition: all 0.3s;
+    }
+
+    .fp-text span {
+        font-size: 12px;
+        color: #888888;
+        display: flex;
+        align-items: center;
+        gap: 5px;
+    }
+
+    /* Blog Stats */
+    .blog-stats {
+        display: flex;
+        gap: 15px;
+    }
+
+    .stat-item {
+        flex: 1;
+        text-align: center;
+        padding: 20px;
+        background: #f5f5f5;
+        border-radius: 3px;
+    }
+
+    .stat-number {
+        display: block;
+        font-size: 32px;
+        font-weight: 700;
+        color: #009603;
+        margin-bottom: 5px;
+    }
+
+    .stat-label {
+        display: block;
+        font-size: 12px;
+        color: #888888;
+        text-transform: uppercase;
+        font-weight: 600;
+    }
+
+    /* Responsive */
+    @media only screen and (max-width: 767px) {
+        .blog-item {
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .blog-item .bi-pic {
+            width: 100%;
+        }
+
+        .blog-item .bi-text ul {
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .blog-categories {
+            gap: 8px;
+        }
+
+        .category-tag {
+            padding: 6px 12px;
+            font-size: 11px;
+        }
+
+        .blog-pagination {
+            gap: 5px;
+        }
+
+        .page-link {
+            padding: 8px 12px;
+            font-size: 12px;
+        }
+    }
+</style>
+
+{% endblock content %}

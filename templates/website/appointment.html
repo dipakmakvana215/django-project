@@ -1,0 +1,217 @@
+{% extends "website/base.html" %}
+{% load static %}
+
+{% block title %}
+<title>Appointment | Phozogy</title>
+{% endblock title %}
+
+{% block content %}
+<!-- Breadcrumb Begin -->
+<div class="breadcrumb-option spad">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-12">
+                <div class="bo-links">
+                    <a href="{% url 'index' %}"><i class="fa fa-home"></i> Home</a>
+                    <span>Appointment</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Breadcrumb End -->
+
+<!-- Appointment Section Begin -->
+<section class="appointment-section spad">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8 offset-lg-2">
+                <!-- Success Message -->
+                {% if messages %}
+                    {% for message in messages %}
+                        <div class="alert alert-success alert-dismissible fade show" role="alert">
+                            <strong>✓ Success!</strong> {{ message }}
+                            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                        </div>
+                    {% endfor %}
+                {% endif %}
+
+                <div class="appointment-form-wrapper">
+                    <div class="section-title text-center">
+                        <h2>Book Your Appointment</h2>
+                        <p>Schedule a session with us to discuss your photography needs</p>
+                    </div>
+
+                    <form method="POST" class="appointment-form">
+                        {% csrf_token %}
+                        
+                        <div class="row">
+                            <div class="col-lg-6">
+                                <div class="form-group">
+                                    {{ form.name }}
+                                    {% if form.name.errors %}
+                                        <span class="text-danger">{{ form.name.errors }}</span>
+                                    {% endif %}
+                                </div>
+                            </div>
+                            <div class="col-lg-6">
+                                <div class="form-group">
+                                    {{ form.email }}
+                                    {% if form.email.errors %}
+                                        <span class="text-danger">{{ form.email.errors }}</span>
+                                    {% endif %}
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-lg-6">
+                                <div class="form-group">
+                                    {{ form.phone }}
+                                    {% if form.phone.errors %}
+                                        <span class="text-danger">{{ form.phone.errors }}</span>
+                                    {% endif %}
+                                </div>
+                            </div>
+                            <div class="col-lg-6">
+                                <div class="form-group">
+                                    {{ form.service }}
+                                    {% if form.service.errors %}
+                                        <span class="text-danger">{{ form.service.errors }}</span>
+                                    {% endif %}
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-lg-6">
+                                <div class="form-group">
+                                    <label for="id_appointment_date">Appointment Date</label>
+                                    {{ form.appointment_date }}
+                                    {% if form.appointment_date.errors %}
+                                        <span class="text-danger">{{ form.appointment_date.errors }}</span>
+                                    {% endif %}
+                                </div>
+                            </div>
+                            <div class="col-lg-6">
+                                <div class="form-group">
+                                    <label for="id_appointment_time">Appointment Time</label>
+                                    {{ form.appointment_time }}
+                                    {% if form.appointment_time.errors %}
+                                        <span class="text-danger">{{ form.appointment_time.errors }}</span>
+                                    {% endif %}
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-lg-12">
+                                <div class="form-group">
+                                    {{ form.message }}
+                                    {% if form.message.errors %}
+                                        <span class="text-danger">{{ form.message.errors }}</span>
+                                    {% endif %}
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-lg-12">
+                                <button type="submit" class="site-btn">Book Appointment</button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- Appointment Section End -->
+
+<style>
+    .appointment-section {
+        padding-top: 80px;
+        padding-bottom: 80px;
+    }
+
+    .alert {
+        padding: 20px;
+        margin-bottom: 30px;
+        border-radius: 5px;
+        border: none;
+    }
+
+    .alert-success {
+        background-color: #d4edda;
+        border-left: 4px solid #009603;
+        color: #155724;
+    }
+
+    .alert-success strong {
+        color: #009603;
+        font-weight: 700;
+    }
+
+    .btn-close {
+        filter: brightness(0.5);
+    }
+
+    .btn-close:hover {
+        filter: brightness(0.8);
+    }
+
+    .appointment-form-wrapper {
+        background: #f5f5f5;
+        padding: 60px;
+        border-radius: 5px;
+    }
+
+    .appointment-form .form-group {
+        margin-bottom: 20px;
+    }
+
+    .appointment-form input,
+    .appointment-form textarea {
+        padding: 15px 20px !important;
+        border: 1px solid #e1e1e1 !important;
+        border-radius: 3px;
+        font-size: 14px;
+    }
+
+    .appointment-form input:focus,
+    .appointment-form textarea:focus {
+        border-color: #009603 !important;
+        background: #fff !important;
+    }
+
+    .appointment-form label {
+        display: block;
+        margin-bottom: 8px;
+        font-weight: 600;
+        color: #111111;
+    }
+
+    .text-danger {
+        color: #dc3545;
+        font-size: 12px;
+        display: block;
+        margin-top: 5px;
+    }
+
+    .site-btn {
+        width: 100%;
+        padding: 15px 30px !important;
+    }
+
+    @media only screen and (max-width: 767px) {
+        .appointment-form-wrapper {
+            padding: 30px;
+        }
+
+        .row > [class*='col-'] {
+            margin-bottom: 15px;
+        }
+    }
+</style>
+
+{% endblock content %}

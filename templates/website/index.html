@@ -1,0 +1,273 @@
+{% extends "website/base.html" %}
+{% load static %}
+
+{% block content %}
+
+    <!-- Hero Section Begin -->
+     {% comment %} <p>Sliders count: {{ sliders|length }}</p> {% endcomment %}
+
+    <section class="hero-section">
+    <div class="hs-slider owl-carousel">
+
+        {% for slide in sliders %}
+        <div class="hs-item" style="background-image:url('{{ slide.image.url }}'); background-size:cover; background-position:center;">
+
+            <div class="container">
+                <div class="row">
+                    <div class="col-lg-12">
+                        <div class="hs-text">
+                            {% comment %} {% if slide.title %}
+                                <h2>{{ slide.title }}</h2>
+                            {% endif %}
+
+                            {% if slide.subtitle %}
+                                <p>{{ slide.subtitle }}</p>
+                            {% endif %}
+
+                            {% if slide.button_text %}
+                                <a href="{{ slide.button_link }}" class="primary-btn">
+                                    {{ slide.button_text }}
+                                </a>
+                            {% endif %} {% endcomment %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+
+    </div>
+</section>
+
+    <!-- Hero Section End -->
+{% comment %} <p>Services count: {{ services|length }}</p> {% endcomment %}
+
+    <!-- Services Section Begin -->
+    <section class="services-section spad">
+    <div class="container">
+        <div class="row">
+
+            {% for service in services %}
+            <div class="col-lg-4 col-md-6 col-sm-6">
+                <div class="services-item">
+                    <img src="{{ service.image.url }}" alt="{{ service.title }}">
+                    <h3>{{ service.title }}</h3>
+                    <p>{{ service.description }}</p>
+                </div>
+            </div>
+            {% endfor %}
+
+        </div>
+    </div>
+</section>
+
+    <!-- Services Section End -->
+
+    <!-- Categories Section Begin -->
+    <section class="categories-section">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-6 col-md-6">
+                <div class="section-title">
+                    <h2>Categories</h2>
+                </div>
+            </div>
+            <div class="col-lg-6 col-md-6">
+                <div class="right-btn">
+                    <a href="#" class="primary-btn">View all</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="categories-slider owl-carousel">
+
+            {% for category in categories %}
+            <div class="cs-item">
+                <div class="cs-pic set-bg"
+                     data-setbg="{{ category.image.url }}">
+                </div>
+                <div class="cs-text">
+                    <h4>{{ category.name }}</h4>
+                    <span>{{ category.total_pictures }} pictures</span>
+                </div>
+            </div>
+            {% endfor %}
+
+        </div>
+    </div>
+</section>
+
+    <!-- Categories Section End -->
+
+    <!-- Portfolio Section Begin -->
+  <section class="portfolio-section spad">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-12">
+                <div class="section-title">
+                    <h2>Our latest works</h2>
+                </div>
+
+                <div class="filter-controls">
+                    <ul>
+                        <li class="active" data-filter="*">All</li>
+                        <li data-filter=".fashion">Fashion</li>
+                        <li data-filter=".lifestyle">Lifestyle</li>
+                        <li data-filter=".natural">Natural</li>
+                        <li data-filter=".wedding">Wedding</li>
+                        <li data-filter=".videos">Videos</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-lg-12 p-0">
+                <div class="portfolio-filter">
+
+                    <div class="pf-item set-bg fashion"
+                         data-setbg="{% static 'img/portfolio/pf-1.jpg' %}">
+                        <a href="{% static 'img/portfolio/pf-1.jpg' %}"
+                           class="pf-icon image-popup">
+                            <span class="icon_plus"></span>
+                        </a>
+                        <div class="pf-text">
+                            <h4>COLORS SPEAK</h4>
+                            <span>Fashion</span>
+                        </div>
+                    </div>
+
+                    <div class="pf-item large-width large-height set-bg lifestyle"
+                         data-setbg="{% static 'img/portfolio/pf-2.jpg' %}">
+                        <a href="{% static 'img/portfolio/pf-2.jpg' %}"
+                           class="pf-icon image-popup">
+                            <span class="icon_plus"></span>
+                        </a>
+                        <div class="pf-text">
+                            <h4>COLORS SPEAK</h4>
+                            <span>Fashion</span>
+                        </div>
+                    </div>
+
+                    <div class="pf-item large-width set-bg natural"
+                         data-setbg="{% static 'img/portfolio/pf-3.jpg' %}">
+                        <a href="{% static 'img/portfolio/pf-3.jpg' %}"
+                           class="pf-icon image-popup">
+                            <span class="icon_plus"></span>
+                        </a>
+                        <div class="pf-text">
+                            <h4>COLORS SPEAK</h4>
+                            <span>Fashion</span>
+                        </div>
+                    </div>
+
+                    <div class="pf-item large-height set-bg wedding"
+                         data-setbg="{% static 'img/portfolio/pf-4.jpg' %}">
+                        <a href="{% static 'img/portfolio/pf-4.jpg' %}"
+                           class="pf-icon image-popup">
+                            <span class="icon_plus"></span>
+                        </a>
+                        <div class="pf-text">
+                            <h4>COLORS SPEAK</h4>
+                            <span>Fashion</span>
+                        </div>
+                    </div>
+
+                    <div class="pf-item set-bg lifestyle"
+                         data-setbg="{% static 'img/portfolio/pf-7.jpg' %}">
+                        <a href="{% static 'img/portfolio/pf-7.jpg' %}"
+                           class="pf-icon image-popup">
+                            <span class="icon_plus"></span>
+                        </a>
+                        <div class="pf-text">
+                            <h4>COLORS SPEAK</h4>
+                            <span>Fashion</span>
+                        </div>
+                    </div>
+
+                    <div class="pf-item set-bg natural"
+                         data-setbg="{% static 'img/portfolio/pf-8.jpg' %}">
+                        <a href="{% static 'img/portfolio/pf-8.jpg' %}"
+                           class="pf-icon image-popup">
+                            <span class="icon_plus"></span>
+                        </a>
+                        <div class="pf-text">
+                            <h4>COLORS SPEAK</h4>
+                            <span>Fashion</span>
+                        </div>
+                    </div>
+
+                    <div class="pf-item set-bg videos"
+                         data-setbg="{% static 'img/portfolio/pf-5.jpg' %}">
+                        <a href="{% static 'img/portfolio/pf-5.jpg' %}"
+                           class="pf-icon image-popup">
+                            <span class="icon_plus"></span>
+                        </a>
+                        <div class="pf-text">
+                            <h4>COLORS SPEAK</h4>
+                            <span>Fashion</span>
+                        </div>
+                    </div>
+
+                    <div class="pf-item set-bg fashion"
+                         data-setbg="{% static 'img/portfolio/pf-6.jpg' %}">
+                        <a href="{% static 'img/portfolio/pf-6.jpg' %}"
+                           class="pf-icon image-popup">
+                            <span class="icon_plus"></span>
+                        </a>
+                        <div class="pf-text">
+                            <h4>COLORS SPEAK</h4>
+                            <span>Fashion</span>
+                        </div>
+                    </div>
+
+                    <div class="pf-item large-width set-bg videos"
+                         data-setbg="{% static 'img/portfolio/pf-10.jpg' %}">
+                        <a href="{% static 'img/portfolio/pf-10.jpg' %}"
+                           class="pf-icon image-popup">
+                            <span class="icon_plus"></span>
+                        </a>
+                        <div class="pf-text">
+                            <h4>COLORS SPEAK</h4>
+                            <span>Fashion</span>
+                        </div>
+                    </div>
+
+                    <div class="pf-item set-bg fashion"
+                         data-setbg="{% static 'img/portfolio/pf-11.jpg' %}">
+                        <a href="{% static 'img/portfolio/pf-11.jpg' %}"
+                           class="pf-icon image-popup">
+                            <span class="icon_plus"></span>
+                        </a>
+                        <div class="pf-text">
+                            <h4>COLORS SPEAK</h4>
+                            <span>Fashion</span>
+                        </div>
+                    </div>
+
+                    <div class="pf-item large-width large-height set-bg wedding"
+                         data-setbg="{% static 'img/portfolio/pf-9.jpg' %}">
+                        <a href="{% static 'img/portfolio/pf-9.jpg' %}"
+                           class="pf-icon image-popup">
+                            <span class="icon_plus"></span>
+                        </a>
+                        <div class="pf-text">
+                            <h4>COLORS SPEAK</h4>
+                            <span>Fashion</span>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="load-more-btn">
+        <a href="#">Load More</a>
+    </div>
+</section>
+
+
+{% endblock content %}
